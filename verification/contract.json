@@ -1,0 +1,8 @@
+{
+  "scope": "kqueue 内核事件后端模型，支持 EV_ONESHOT 一次性撤防与过滤器匹配，避免重复派发一次性事件。",
+  "domain": "事件过滤器匹配、oneshot 标志与激活状态共 36 组 kevent 等待验证。",
+  "mutant": [
+    "    if kq.oneshot[slot] == 1 { kq.armed[slot] = 0; }",
+    "    if kq.oneshot[slot] == 2 { kq.armed[slot] = 0; }"
+  ]
+}
