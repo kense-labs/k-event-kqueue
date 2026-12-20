@@ -1,4 +1,4 @@
-namespace core;
+namespace event_kqueue_core;
 
 import std;
 

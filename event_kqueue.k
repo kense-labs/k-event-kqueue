@@ -1,7 +1,7 @@
 namespace event_kqueue;
 
 import std;
-import .internal.core;
+import .internal.event_kqueue_core;
 
 struct Kqueue {
     cap:     i64    = 4,
@@ -25,7 +25,7 @@ fn kqueue_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn arm_event(kq: Kqueue&, slot: i64, flt: i64, oneshot: bool) -> bool {
-    if slot < 0 || slot >= kq.cap || !core::filter_ok(flt) { return false; }
+    if slot < 0 || slot >= kq.cap || !event_kqueue_core::filter_ok(flt) { return false; }
     kq.armed[slot] = 1;
     kq.filters[slot] = flt;
     kq.oneshot[slot] = if oneshot { 1 } else { 0 };
@@ -33,7 +33,7 @@ fn arm_event(kq: Kqueue&, slot: i64, flt: i64, oneshot: bool) -> bool {
 }
 
 fn wait_change(kq: Kqueue&, slot: i64, flt: i64) -> KeventOut {
-    if slot < 0 || slot >= kq.cap || !core::filter_ok(flt) {
+    if slot < 0 || slot >= kq.cap || !event_kqueue_core::filter_ok(flt) {
         return KeventOut { ok: false, rc: 1, .. };
     }
     if kq.armed[slot] == 0 || kq.filters[slot] != flt {
