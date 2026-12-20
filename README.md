@@ -1,6 +1,6 @@
 # k-event-kqueue
 
-K1084 · 内核事件后端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1084 · 内核事件后端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 kqueue 内核事件后端模型，支持 EV_ONESHOT 一次性撤防与过滤器匹配，避免重复派发一次性事件。
 
@@ -11,7 +11,7 @@ kqueue 内核事件后端模型，支持 EV_ONESHOT 一次性撤防与过滤器�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_kqueue;`：
 
 ```sh
-k add kense-labs/k-event-kqueue --version "^0.1.0"
+k add kense-labs/k-event-kqueue --version "^0.1.1"
 k lock
 k audit
 ```
