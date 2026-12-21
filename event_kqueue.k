@@ -18,13 +18,13 @@ struct KeventOut {
     disarmed: bool = false,
 }
 
-fn kqueue_diagnostic(rc: i64) -> const u8[:] {
+inline fn kqueue_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid kqueue slot or filter"; }
     return "kevent disarmed or filter mismatch";
 }
 
-fn arm_event(kq: Kqueue&, slot: i64, flt: i64, oneshot: bool) -> bool {
+inline fn arm_event(kq: Kqueue&, slot: i64, flt: i64, oneshot: bool) -> bool {
     if slot < 0 || slot >= kq.cap || !event_kqueue_core::filter_ok(flt) { return false; }
     kq.armed[slot] = 1;
     kq.filters[slot] = flt;
@@ -32,7 +32,7 @@ fn arm_event(kq: Kqueue&, slot: i64, flt: i64, oneshot: bool) -> bool {
     return true;
 }
 
-fn wait_change(kq: Kqueue&, slot: i64, flt: i64) -> KeventOut {
+inline fn wait_change(kq: Kqueue&, slot: i64, flt: i64) -> KeventOut {
     if slot < 0 || slot >= kq.cap || !event_kqueue_core::filter_ok(flt) {
         return KeventOut { ok: false, rc: 1, .. };
     }
